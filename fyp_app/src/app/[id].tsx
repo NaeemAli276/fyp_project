@@ -125,7 +125,7 @@ const contactScreen = () => {
         queryKey: ['fetch_chat', id],
         queryFn: handle_retrieve_messages,
         initialData: [],
-        
+        refetchInterval: 10000
     })
 
     return (
@@ -181,12 +181,12 @@ const contactScreen = () => {
                                 </View>
                         }
                         <View
-                            className='flex flex-col-reverse w-auto h-auto gap-0'
+                            className='flex flex-col w-auto h-auto gap-0'
                         >
                             <Text
                                 className='text-sm/tight text-background/80 font-poppins-light'
                             >
-                                ID: {parsedUser.id.substring(0,16)}
+                                Alias:
                             </Text>
                             <Text
                                 className='text-xl font-poppins-medium text-background'
