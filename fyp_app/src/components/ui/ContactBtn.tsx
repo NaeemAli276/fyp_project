@@ -63,7 +63,7 @@ const ContactBtn: React.FC<ContactBtnProps> = ({
                     <Text
                         className='text-sm text-text/80 dark:text-background/80 font-poppins-regular'
                     >
-                        Handle:
+                        Alias:
                     </Text>
                     <Text
                         className='text-xl text-text dark:text-background font-poppins-medium'

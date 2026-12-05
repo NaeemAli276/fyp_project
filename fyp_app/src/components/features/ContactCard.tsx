@@ -70,7 +70,7 @@ const ContactCard: React.FC<Contact> = ({
                     <Text
                         className='text-sm/tight font-poppins-regular text-text/80 dark:text-background/80'
                     >
-                        Handle:
+                        Alias:
                     </Text>
                     <Text className='text-lg font-poppins-medium text-text dark:text-background'>
                         {display_name}

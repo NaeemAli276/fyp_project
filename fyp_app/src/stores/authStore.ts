@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import { User } from '../constants/types'
 import { supabase } from '@/lib/supbase'
 import { mapSupabaseUser } from '@/lib/mapSupabaseUser'
+import * as SecureStore from 'expo-secure-store'
 
 
 interface AuthState {
@@ -19,7 +20,7 @@ interface AuthState {
 const fetchProfile = async (userId: string) => {
     const { data, error } = await supabase
         .from('profiles')
-        .select('*')  // Or explicitly list the fields you want: 'display_name, avatar_url, ...'
+        .select('*')  
         .eq('id', userId)
         .single();
 
@@ -105,8 +106,6 @@ export const useAuthStore = create<AuthState>((set) => ({
             if (session?.user) {
 
                 const profile = await fetchProfile(session?.user.id)
-
-                console.log(profile)
 
                 set({
                     user: mapSupabaseUser(session.user, profile),

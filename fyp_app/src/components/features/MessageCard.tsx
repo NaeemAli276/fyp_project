@@ -49,7 +49,7 @@ const MessageCard: React.FC<MessageCardProps> = ({
                         size='xs'
                     />   
                     <View
-                        className={`flex flex-col max-w-[90%] w-auto h-auto gap-0 ${sender_id === user?.user_id ? 'bg-primary dark:bg-dark_primary' : 'bg-text/10 dark:bg-background/10'} p-2 rounded-md items-end justify-end`}
+                        className={`flex flex-col max-w-[90%] w-auto h-auto gap-0 ${sender_id === user?.user_id ? 'bg-primary dark:bg-dark_primary' : 'bg-text/10 dark:bg-background/10'} p-2 rounded-sm items-end justify-end`}
                     >
                         
                         <Text

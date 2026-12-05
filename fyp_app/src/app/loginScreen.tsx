@@ -54,9 +54,9 @@ const loginScreen = () => {
 
   }
 
-  useEffect(() => {
-    console.log(form_fields)
-  }, [form_fields])
+  // useEffect(() => {
+  //   console.log(form_fields)
+  // }, [form_fields])
 
   if (isAuthenticated) {
     return <Redirect href={'/'}/>

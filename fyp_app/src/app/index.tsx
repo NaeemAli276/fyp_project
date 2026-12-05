@@ -9,7 +9,8 @@ import TopBar from '@/components/features/TopBar'
 import DynamicIcon from '@/components/ui/DynamicIcon'
 import VerboseBtn from '@/components/ui/VerboseBtn'
 import ContactCard from '@/components/features/ContactCard'
-import { supabase } from '@/lib/supbase'
+import { supabase } from '@/lib/supbase' 
+import { useRefreshOnFocus } from '@/hooks/useRefreshOnFocus'
 
 const ContactListScreen = () => {
   
@@ -33,15 +34,25 @@ const ContactListScreen = () => {
 
   }
 
-  const { isLoading, error, data } = useQuery({
+  function filterUsersByDisplayName(users: Contact[], searchQuery: string) {
+      if (!searchQuery || !searchQuery.trim()) {
+          return users;
+      }
+
+      const query = searchQuery.trim().toLowerCase();
+
+      return users.filter(user =>
+          user.display_name?.toLowerCase().includes(query)
+      );
+  }
+
+  const { isPending, error, data, refetch } = useQuery({
     queryKey: ['fetch_chats'],
     queryFn: fetch_chats,
-    initialData: []
+    initialData: [],
   })
 
-  // useEffect(() => {
-  //   console.log(user)
-  // }, [])
+  useRefreshOnFocus(refetch)
 
   if (!isAuthenticated) {
     return (
@@ -68,7 +79,7 @@ const ContactListScreen = () => {
           
           {/* spinner for loading state */}
           <View
-            className={`w-auto h-auto ${isLoading ? 'flex' : 'hidden'}`}
+            className={`w-auto h-auto ${isPending ? 'flex' : 'hidden'}`}
           >
             <ActivityIndicator
               size={'large'}
@@ -78,7 +89,7 @@ const ContactListScreen = () => {
 
           {/* empty state */}
           <View
-            className={`w-full h-full ${!isLoading && error === null && data?.length <= 0 ? 'flex' : 'hidden'} flex-col items-center justify-center gap-4`}
+            className={`w-full h-full ${!isPending && error === null && data?.length <= 0 ? 'flex' : 'hidden'} flex-col items-center justify-center gap-4`}
           > 
             
             {/* icon */}
@@ -124,7 +135,7 @@ const ContactListScreen = () => {
 
           {/* error state */}
           <View
-            className={`w-full h-full ${!isLoading && error !== null ? 'flex' : 'hidden'} flex-col items-center justify-center gap-4`}
+            className={`w-full h-full ${!isPending && error !== null ? 'flex' : 'hidden'} flex-col items-center justify-center gap-4`}
           >
             <View
               className='relative w-auto h-auto'
@@ -195,10 +206,10 @@ const ContactListScreen = () => {
 
           {/* normal state */}
           <View
-            className={`${!isLoading && error === null && data.length > 0 ? 'flex' : 'hidden'} flex-col w-full h-full pt-5`}
+            className={`${!isPending && error === null && data.length > 0 ? 'flex' : 'hidden'} flex-col w-full h-full pt-5`}
           >
             <FlatList
-              data={data}
+              data={filterUsersByDisplayName(data, search_query)}
               renderItem={({ item }) => (
                 <ContactCard
                   // recent_message={item.recent_message}

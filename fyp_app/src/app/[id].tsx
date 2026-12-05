@@ -101,7 +101,6 @@ const contactScreen = () => {
             throw new Error(error.message)
         }
         
-        console.log(messages)
         return messages
 
     }
@@ -128,12 +127,6 @@ const contactScreen = () => {
         initialData: [],
         
     })
-    
-    // useEffect(() => {
-    //     // console.log('chat_id: ', id)
-    //     // console.log('pathname: ', pathname)
-    //     console.log(message_input)
-    // }, [message_input])
 
     return (
         <View
@@ -188,12 +181,12 @@ const contactScreen = () => {
                                 </View>
                         }
                         <View
-                            className='flex flex-col w-auto h-auto gap-0'
+                            className='flex flex-col-reverse w-auto h-auto gap-0'
                         >
                             <Text
                                 className='text-sm/tight text-background/80 font-poppins-light'
                             >
-                                Handle:
+                                ID: {parsedUser.id.substring(0,16)}
                             </Text>
                             <Text
                                 className='text-xl font-poppins-medium text-background'

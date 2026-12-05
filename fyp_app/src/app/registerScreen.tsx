@@ -56,8 +56,6 @@ const registerScreen = () => {
       Alert.alert(error.message)   
     }
 
-    console.log("this is clicked")
-
   }
 
   if (isAuthenticated) {
@@ -102,7 +100,7 @@ const registerScreen = () => {
             <Text
               className=' text-text/80 dark:text-background/80 font-poppins-regular'
             >
-              Enter you details to start talking to other users.
+              Enter your details to start talking to other users.
             </Text>
           </View>
 
@@ -123,8 +121,8 @@ const registerScreen = () => {
 
             {/* handle */}
             <CustomTextInput
-              name='Handle'
-              placeholder='Enter your handle...'
+              name='Alias'
+              placeholder='Enter an alias...'
               onPress={() => set_error('')}
               type='text'
               value={form_fields.handle}
